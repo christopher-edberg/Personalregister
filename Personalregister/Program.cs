@@ -52,8 +52,12 @@
                         break;
                     case "3":
                         Console.WriteLine("Skriv in id på den anställde du vill ta bort:");
-                        int id = int.Parse(Console.ReadLine());
-                        company.removeEmployee(id);
+                        string id = Console.ReadLine();
+                        int idR;
+                        if (!string.IsNullOrEmpty(id)){
+                            idR = int.Parse(id);
+                            company.removeEmployee(idR);
+                        }
                         break;
                     case "4":
                         Console.WriteLine("");
