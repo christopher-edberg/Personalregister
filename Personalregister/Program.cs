@@ -12,7 +12,7 @@
                 name = Console.ReadLine();
             }
             Company company = new Company(name);
-            company.DisplayEmployees();
+            //company.DisplayEmployees();
 
             bool active = true;
             while (active)
