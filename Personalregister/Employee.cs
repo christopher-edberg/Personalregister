@@ -12,12 +12,14 @@ namespace Personalregister
         public string Name { get { return name; } }
         private string position;
         public string Position { get { return position; } }
-        private int? salary;
+        private int? salary { get; set {
+                if (value == null) field = 25000;
+                else field = value;
+        } }
         public int? Salary { get { return salary; } }
         public Employee(string name, int id, string position = "Anställd", int? salary = 25000 )
         {
             if (string.IsNullOrEmpty(position)) position = "Anställd";
-            if (salary == null) salary = 25000;
             this.name = name;
             this.position = position;
             this.salary = salary;
@@ -28,7 +30,7 @@ namespace Personalregister
         public static void editE(Employee e,string newName, string newPos, int? newSal)
         {
             if (!string.IsNullOrEmpty(newPos)) e.position = newPos; ;
-            if (newSal != null) e.salary = newSal;
+            e.salary = newSal;
             if (!string.IsNullOrEmpty(newName)) e.name = newName;
 
         }

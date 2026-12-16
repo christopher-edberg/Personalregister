@@ -56,7 +56,7 @@ namespace Personalregister
                 Console.WriteLine($"{name} inte hittad.");
             }
         }
-        public void removeEmployee(int id)
+        public void removeEmployee(int? id)
         {
             Employee employeeToRemove = employees.Find(e => e.Id == id);
             if (employeeToRemove != null)
